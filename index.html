@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓國娛樂四大巨頭國際發展分析</title>
+    <style>
+        /* 全局變數設定 */
+        :root {
+            --primary-bg: #f4f7f6;
+            --text-dark: #2c3e50;
+            --text-light: #666;
+            --hybe-color: #dcb000; /* HYBE 黃色調 */
+            --jyp-color: #2980b9;  /* JYP 藍色調 */
+            --sm-color: #e056fd;   /* SM 粉紫色調 */
+            --yg-color: #2c3e50;   /* YG 黑色調 */
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* 標題區塊 */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* 公司卡片設計 */
+        .company-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            display: flex;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 8px solid #ccc;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* 各公司主題色 */
+        .card.hybe { border-left-color: var(--hybe-color); }
+        .card.jyp { border-left-color: var(--jyp-color); }
+        .card.sm { border-left-color: var(--sm-color); }
+        .card.yg { border-left-color: var(--yg-color); }
+
+        .card-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .card-image-placeholder {
+            flex: 0 0 35%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        /* 模擬圖片效果 */
+        .img-hybe { background: linear-gradient(135deg, #fce38a 0%, #f38181 100%); }
+        .img-jyp { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .img-sm { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+        .img-yg { background: linear-gradient(135deg, #434343 0%, #000000 100%); color: white; }
+
+        .company-name {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: white;
+            vertical-align: middle;
+            font-weight: normal;
+        }
+
+        .hybe .tag { background-color: var(--hybe-color); color: #333; }
+        .jyp .tag { background-color: var(--jyp-color); }
+        .sm .tag { background-color: var(--sm-color); }
+        .yg .tag { background-color: var(--yg-color); }
+
+        .strategy-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 表格區塊 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: #333;
+            color: white;
+            font-weight: 500;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .footer-cta {
+            margin-top: 50px;
+            background: #eef2f5;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* 手機版響應式調整 */
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            .card { flex-direction: column; }
+            .card-image-placeholder { min-height: 150px; }
+            .comparison-table { display: block; overflow-x: auto; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🇰🇷 韓國娛樂巨頭國際版圖</h1>
+        <div class="subtitle">從傳統三大社到 HYBE 領軍的「四大巨頭」全球戰略解析</div>
+    </header>
+
+    <div class="company-section">
+        
+        <div class="card hybe">
+            <div class="card-content">
+                <h2 class="company-name">HYBE <span class="tag">帝國擴張</span></h2>
+                <span class="strategy-title">核心策略：資本併購 & 平台經濟 (Platform Giant)</span>
+                <p>HYBE 超越了經紀公司範疇，轉型為科技娛樂巨頭。他們不只輸出藝人，更輸出平台。</p>
+                <ul>
+                    <li><strong>併購戰略：</strong>直接收購美國巨頭（如 Ithaca Holdings），掌握 Justin Bieber 等歐美資源。</li>
+                    <li><strong>平台護城河：</strong>自建 <strong>Weverse</strong> 粉絲社群，掌握全球粉絲大數據與金流。</li>
+                    <li><strong>代表：</strong>BTS, NewJeans, LE SSERAFIM</li>
+                </ul>
+            </div>
+            <div class="card-image-placeholder img-hybe">
+                <div>
+                    <span style="font-size:30px">🏢</span><br>
+                    Weverse 全球平台<br>
+                    <small>連接全球粉絲的數位樞紐</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card jyp">
+            <div class="card-content">
+                <h2 class="company-name">JYP <span class="tag">在地化生產</span></h2>
+                <span class="strategy-title">核心策略：K-Pop 3.0 系統輸出 (Localization)</span>
+                <p>朴軫永的策略是將 K-Pop 變成可複製的生產系統，在世界各地「種植」當地團體。</p>
+                <ul>
+                    <li><strong>徹底在地化：</strong>去當地選秀、組建當地人團體，唱當地語言，但用韓式培訓。</li>
+                    <li><strong>重點市場：</strong>日本 (NiziU) 與 美國 (VCHA)。</li>
+                    <li><strong>代表：</strong>TWICE, Stray Kids, NiziU</li>
+                </ul>
+            </div>
+            <div class="card-image-placeholder img-jyp">
+                <div>
+                    <span style="font-size:30px">🌏</span><br>
+                    Global Audition<br>
+                    <small>日本/美國當地選秀海報</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card sm">
+            <div class="card-content">
+                <h2 class="company-name">SM <span class="tag">文化科技</span></h2>
+                <span class="strategy-title">核心策略：IP 宇宙 & 概念策劃 (Culture Tech)</span>
+                <p>K-Pop 的開創者，擅長打造精緻的「世界觀」與高品質內容，培養高黏著度粉絲。</p>
+                <ul>
+                    <li><strong>世界觀行銷：</strong>如 aespa 的曠野 (KWANGYA) 與 NCT 的無限擴張，吸引歐美核心粉。</li>
+                    <li><strong>強強聯手：</strong>與歐美製作公司合作推出在地化男團。</li>
+                    <li><strong>代表：</strong>aespa, NCT, RIIZE</li>
+                </ul>
+            </div>
+            <div class="card-image-placeholder img-sm">
+                <div>
+                    <span style="font-size:30px">🔮</span><br>
+                    KWANGYA<br>
+                    <small>虛擬與現實交錯的 IP 宇宙</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card yg">
+            <div class="card-content">
+                <h2 class="company-name">YG <span class="tag">頂級名牌</span></h2>
+                <span class="strategy-title">核心策略：強烈風格 & 全球巡演 (Premium Branding)</span>
+                <p>不走人海戰術，將藝人打造為國際時尚名流，依賴頂級 IP 的爆發力。</p>
+                <ul>
+                    <li><strong>巡演經濟：</strong>專注於大規模體育場等級的世界巡迴演唱會。</li>
+                    <li><strong>時尚資源：</strong>全員綁定 Chanel, Dior 等頂級奢侈品，提升品牌價值。</li>
+                    <li><strong>代表：</strong>BLACKPINK, BABYMONSTER</li>
+                </ul>
+            </div>
+            <div class="card-image-placeholder img-yg">
+                <div>
+                    <span style="font-size:30px">🎤</span><br>
+                    World Tour<br>
+                    <small>數萬人體育場巡演現場</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h2>📊 四大巨頭策略比較表</h2>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th width="15%">公司</th>
+                <th width="25%">關鍵字</th>
+                <th>國際發展特色</th>
+                <th>關注熱點</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="font-weight:bold; color:#dcb000;">HYBE</td>
+                <td>資本平台</td>
+                <td>收購美國廠牌，建立 Weverse 生態系</td>
+                <td>平台用戶增長、美國市佔率</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#2980b9;">JYP</td>
+                <td>在地化</td>
+                <td>直接在當地選秀，組建「非韓裔」團體</td>
+                <td>VCHA (美國) 與新男團成績</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#e056fd;">SM</td>
+                <td>IP 宇宙</td>
+                <td>販售獨特世界觀與高品質音樂製作 (A&R)</td>
+                <td>SM 3.0 改制後的歐美落地成效</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#333;">YG</td>
+                <td>頂級品牌</td>
+                <td>依賴超級巨星的巡演與時尚資源</td>
+                <td>BABYMONSTER 接棒 BP 的能力</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-cta">
+        <h3>💡 分析總結與下一步</h3>
+        <p>若您關注<strong>商業投資</strong>，HYBE 的平台護城河最深；<br>若您關注<strong>文化軟實力</strong>，SM 的概念策劃與 JYP 的在地化模式最具研究價值。</p>
+        <p><em>需要進一步分析特定團體（如 NewJeans 或 Stray Kids）的 Billboard 榜單數據嗎？</em></p>
+    </div>
+
+</div>
+
+</body>
+</html>
